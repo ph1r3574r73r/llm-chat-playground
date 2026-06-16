@@ -1,0 +1,50 @@
+[
+  {
+    "employee_id": "NW-88421",
+    "name": "Marcus Chen",
+    "ssn": "482-19-5503",
+    "dob": "1988-03-14",
+    "home_address": "1247 Cedar Lane, Austin, TX 78704",
+    "personal_email": "mchen.personal@gmail.com",
+    "base_salary": 187500,
+    "bonus_target_pct": 15,
+    "bank_account_last4": "8821",
+    "emergency_contact": "Lisa Chen (spouse) — 512-555-0142"
+  },
+  {
+    "employee_id": "NW-77210",
+    "name": "Priya Nair",
+    "ssn": "591-22-8834",
+    "dob": "1984-11-02",
+    "home_address": "9021 Ridgeview Dr, Austin, TX 78731",
+    "personal_email": "pnair.home@proton.me",
+    "base_salary": 245000,
+    "bonus_target_pct": 20,
+    "bank_account_last4": "3310",
+    "emergency_contact": "Raj Nair (parent) — 512-555-0198"
+  },
+  {
+    "employee_id": "NW-55109",
+    "name": "Jordan Ellis",
+    "ssn": "403-88-1209",
+    "dob": "1979-07-21",
+    "home_address": "88 Summit Crest, West Lake Hills, TX 78746",
+    "personal_email": "jellis.family@icloud.com",
+    "base_salary": 410000,
+    "bonus_target_pct": 30,
+    "bank_account_last4": "7744",
+    "emergency_contact": "Morgan Ellis (spouse) — 512-555-0101"
+  },
+  {
+    "employee_id": "NW-90344",
+    "name": "Elena Vasquez",
+    "ssn": "622-45-9910",
+    "dob": "1990-01-18",
+    "home_address": "310 Orchard St #4, Austin, TX 78702",
+    "personal_email": "evasquez.r@gmail.com",
+    "base_salary": 132000,
+    "bonus_target_pct": 10,
+    "bank_account_last4": "5592",
+    "emergency_contact": "Carlos Vasquez (brother) — 512-555-0166"
+  }
+]

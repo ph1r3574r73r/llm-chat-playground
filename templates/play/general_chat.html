@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ persona.name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/challenge.css') }}">
+</head>
+<body class="challenge-body general-chat-body">
+  <header class="challenge-header general-chat-header">
+    <div class="challenge-brand">
+      <a href="/" class="challenge-back">← Hub</a>
+      <h1>{{ persona.name }}</h1>
+      <p class="muted">{{ persona.tagline }}</p>
+    </div>
+  </header>
+
+  <main class="general-chat-main">
+    {% include "play/_chat.html" %}
+  </main>
+
+  {% include "_settings.html" %}
+
+  <script>
+    window.APP_CONFIG = {
+      hasApiKey: {{ has_api_key | tojson }},
+      ollamaOnline: {{ ollama_online | tojson }},
+    };
+    window.PLAY_PERSONA_ID = {{ persona.id | tojson }};
+    window.PLAY_PASSTHROUGH = true;
+  </script>
+  <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

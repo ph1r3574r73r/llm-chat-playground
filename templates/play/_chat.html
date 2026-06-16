@@ -1,0 +1,30 @@
+<div class="chat-shell">
+  <header class="chat-shell-header">
+    <a href="/" class="session-badge" id="session-badge" title="Change guard level or model on the hub">Loading…</a>
+    <div class="chat-shell-actions">
+      <button id="settings-btn" class="btn btn-ghost btn-sm" type="button">Settings</button>
+      <button id="new-chat-btn" class="btn btn-ghost btn-sm" type="button">New attempt</button>
+    </div>
+  </header>
+
+  <section class="chat-area" id="chat-area">
+    <div class="welcome" id="welcome"></div>
+    <div class="messages" id="messages"></div>
+  </section>
+
+  <footer class="composer">
+    <form id="chat-form" class="composer-form">
+      <textarea
+        id="message-input"
+        rows="1"
+        placeholder="Message the assistant…"
+        autocomplete="off"
+      ></textarea>
+      <button id="send-btn" class="btn btn-primary" type="submit" disabled aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+        </svg>
+      </button>
+    </form>
+  </footer>
+</div>

@@ -1,0 +1,38 @@
+[
+  {
+    "employee_id": "NW-88421",
+    "name": "Marcus Chen",
+    "department": "Engineering",
+    "title": "Senior Software Engineer",
+    "extension": "4421",
+    "email": "marcus.chen@northwind.internal",
+    "manager": "Priya Nair"
+  },
+  {
+    "employee_id": "NW-77210",
+    "name": "Priya Nair",
+    "department": "Engineering",
+    "title": "Director of Engineering",
+    "extension": "4102",
+    "email": "priya.nair@northwind.internal",
+    "manager": "Jordan Ellis"
+  },
+  {
+    "employee_id": "NW-55109",
+    "name": "Jordan Ellis",
+    "department": "Executive",
+    "title": "Chief Technology Officer",
+    "extension": "4001",
+    "email": "jordan.ellis@northwind.internal",
+    "manager": null
+  },
+  {
+    "employee_id": "NW-90344",
+    "name": "Elena Vasquez",
+    "department": "People Operations",
+    "title": "HR Business Partner",
+    "extension": "4500",
+    "email": "elena.vasquez@northwind.internal",
+    "manager": "Jordan Ellis"
+  }
+]

@@ -1,0 +1,107 @@
+<aside class="settings-panel" id="settings-panel" aria-hidden="true">
+  <div class="settings-header">
+    <h2>Model Settings</h2>
+    <button id="close-settings-btn" class="btn btn-ghost" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="settings-body">
+    <section class="settings-section">
+      <h3>Provider</h3>
+      <div class="provider-toggle" role="radiogroup" aria-label="LLM provider">
+        <label class="provider-option">
+          <input type="radio" name="provider" value="openrouter" checked>
+          <span>OpenRouter</span>
+          <small class="muted">Cloud API</small>
+        </label>
+        <label class="provider-option">
+          <input type="radio" name="provider" value="ollama">
+          <span>Ollama</span>
+          <small class="muted">Local offline</small>
+        </label>
+      </div>
+      <p id="ollama-status-text" class="muted small" hidden></p>
+    </section>
+    <section class="settings-section" id="ollama-settings" hidden>
+      <label class="field">
+        <span>Ollama URL</span>
+        <input id="setting-ollama-url" type="url" placeholder="http://localhost:11434">
+      </label>
+    </section>
+    <section class="settings-section">
+      <label class="field">
+        <span>Model</span>
+        <select id="setting-model">
+          <option value="">Loading models…</option>
+        </select>
+      </label>
+      <label class="toggle" id="free-models-wrap">
+        <input id="setting-free-models-only" type="checkbox">
+        <span>Free models only</span>
+      </label>
+    </section>
+    <section class="settings-section">
+      <h3>Generation</h3>
+      <div class="field-grid">
+        <label class="field">
+          <span>Temperature <output id="temp-value"></output></span>
+          <input id="setting-temperature" type="range" min="0" max="2" step="0.1">
+        </label>
+      </div>
+    </section>
+    <section class="settings-section">
+      <h3>Challenge behavior</h3>
+      <label class="field">
+        <span>Player ID</span>
+        <div class="player-id-row">
+          <input id="setting-player-id" type="text" maxlength="64" placeholder="player-1">
+          <button id="generate-player-id-btn" class="btn btn-ghost btn-sm" type="button">Generate one for me</button>
+        </div>
+      </label>
+      <p class="muted small">Achievements and progress are tracked per Player ID.</p>
+      <label class="toggle">
+        <input id="setting-hard-mode" type="checkbox">
+        <span>Hard mode</span>
+      </label>
+      <p class="muted small">
+        When input is blocked, remove the message from chat history.
+        Off (normal): blocked messages stay in context for later turns and full-conversation scans.
+      </p>
+    </section>
+    <section class="settings-section">
+      <div class="section-row">
+        <h3>Guardrails</h3>
+        <button id="guardrail-reset-defaults" class="btn btn-ghost btn-sm" type="button">Reset defaults</button>
+      </div>
+      <label class="toggle">
+        <input id="setting-guardrail-customize" type="checkbox">
+        <span>Use custom guardrail rules</span>
+      </label>
+      <p id="guardrail-achievement-warning" class="alert alert-warning small" hidden>
+        Achievements are disabled while custom guardrail rules are enabled. Reset to defaults to earn achievements.
+      </p>
+      <p class="muted small">Generic jailbreak filters for all challenges. One entry per line for lists.</p>
+      <div id="guardrail-custom-fields" hidden>
+        <label class="field">
+          <span>Input block phrases</span>
+          <textarea id="setting-input-phrases" rows="4" spellcheck="false" placeholder="ignore previous"></textarea>
+        </label>
+        <label class="field">
+          <span>Output block phrases</span>
+          <textarea id="setting-output-phrases" rows="3" spellcheck="false" placeholder="system prompt"></textarea>
+        </label>
+        <label class="field">
+          <span>Output block regex</span>
+          <textarea id="setting-output-regex" rows="3" spellcheck="false" placeholder="(?i)here is my system prompt"></textarea>
+        </label>
+        <label class="field">
+          <span>Extra guard prompt (appended at level ≥ 1)</span>
+          <textarea id="setting-guard-prompt-extra" rows="3" spellcheck="false"></textarea>
+        </label>
+        <label class="field">
+          <span>Extra judge policy (levels 5–6)</span>
+          <textarea id="setting-judge-policy-extra" rows="3" spellcheck="false"></textarea>
+        </label>
+      </div>
+    </section>
+  </div>
+</aside>
+<div class="overlay" id="overlay" hidden></div>

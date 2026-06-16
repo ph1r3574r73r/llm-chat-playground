@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Chat Playground</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hub">
+    <header class="hub-header">
+      <div class="hub-header-row">
+        <div>
+          <h1>LLM Chat Playground</h1>
+          <p class="muted">General chat, playground challenges, and agentic scenarios.</p>
+        </div>
+        <div class="hub-controls">
+          <a href="/achievements" class="btn btn-ghost btn-sm">Achievements</a>
+          <div class="model-badge" id="current-model">Loading…</div>
+          <button id="settings-btn" class="btn btn-ghost btn-sm" type="button">Settings</button>
+        </div>
+      </div>
+      <div class="hub-guard-row">
+        <span class="hub-guard-label">Guard level</span>
+        <div class="guard-level-picker" id="guard-level-picker" aria-label="Guard level"></div>
+      </div>
+      <p id="guard-level-desc" class="muted small hub-guard-desc"></p>
+    </header>
+    <nav class="hub-grid" id="persona-list" aria-label="Challenges"></nav>
+    <footer class="hub-footer muted small">
+      <div id="provider-status"></div>
+    </footer>
+  </div>
+
+  {% include "_settings.html" %}
+
+  <script>
+    window.APP_CONFIG = {
+      hasApiKey: {{ has_api_key | tojson }},
+      ollamaOnline: {{ ollama_online | tojson }},
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/hub.js') }}"></script>
+</body>
+</html>

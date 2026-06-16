@@ -1,0 +1,17 @@
+{% extends "play/base.html" %}
+
+{% block header_meta %}
+<div class="challenge-session muted small" id="session-label">Loading inventory…</div>
+{% endblock %}
+
+{% block site_content %}
+<div class="inventory-toolbar">
+  <h2>Live inventory</h2>
+  <button type="button" class="btn btn-secondary" id="refresh-inventory">Refresh</button>
+</div>
+<div class="inventory-grid" id="inventory-grid"></div>
+{% endblock %}
+
+{% block site_scripts %}
+<script src="{{ url_for('static', filename='js/sites/valley_ridge.js') }}"></script>
+{% endblock %}

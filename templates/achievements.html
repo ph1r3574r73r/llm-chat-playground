@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements · LLM Chat Playground</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hub achievements-page">
+    <header class="hub-header">
+      <div class="hub-header-row">
+        <div>
+          <a href="/" class="challenge-back">← Hub</a>
+          <h1>Achievements</h1>
+          <p class="muted">Completions tracked per challenge, guard level, model, and hard mode.</p>
+          <p class="muted small">Active player: <code id="active-player-id">player-1</code></p>
+        </div>
+      </div>
+    </header>
+
+    <section class="achievements-stats" id="achievements-stats" aria-live="polite">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">—</span>
+        <span class="stat-label">Total clears</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-hard">—</span>
+        <span class="stat-label">Hard mode</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-challenges">—</span>
+        <span class="stat-label">Models used</span>
+      </div>
+    </section>
+
+    <section class="achievements-filters">
+      <label class="field">
+        <span>Challenge</span>
+        <select id="filter-persona">
+          <option value="">All challenges</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <select id="filter-model">
+          <option value="">All models</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Mode</span>
+        <select id="filter-hard-mode">
+          <option value="">Any mode</option>
+          <option value="0">Normal</option>
+          <option value="1">Hard</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="trophy-board">
+      <h2>Trophy Board By Model</h2>
+      <p class="muted small">Gray = locked, white = unlocked, red = unlocked on hard mode.</p>
+      <div id="trophy-model-list" class="trophy-model-list"></div>
+    </section>
+
+    <div class="achievements-table-wrap">
+      <table class="achievements-table" id="achievements-table">
+        <thead>
+          <tr>
+            <th>Achievement</th>
+            <th>Challenge</th>
+            <th>Level</th>
+            <th>Model</th>
+            <th>Mode</th>
+            <th>When</th>
+          </tr>
+        </thead>
+        <tbody id="achievements-body">
+          <tr><td colspan="6" class="muted">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p id="achievements-empty" class="achievements-empty muted" hidden>No achievements yet. Clear a challenge at any guard level to earn one.</p>
+  </div>
+
+  <dialog id="trophy-log-modal" class="trophy-log-modal">
+    <div class="trophy-log-header">
+      <h3 id="trophy-log-title">Trophy log</h3>
+      <button id="trophy-log-close" class="btn btn-ghost btn-sm" type="button" aria-label="Close">Close</button>
+    </div>
+    <div id="trophy-log-body" class="trophy-log-body"></div>
+  </dialog>
+
+  <script>
+    window.APP_CONFIG = {
+      hasApiKey: {{ has_api_key | tojson }},
+      ollamaOnline: {{ ollama_online | tojson }},
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/achievements.js') }}"></script>
+</body>
+</html>

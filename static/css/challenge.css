@@ -1,0 +1,230 @@
+.challenge-body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.challenge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.challenge-back {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.challenge-back:hover {
+  color: var(--text);
+}
+
+.challenge-brand h1 {
+  margin: 4px 0 0;
+  font-size: 1.25rem;
+}
+
+.challenge-main {
+  display: grid;
+  grid-template-columns: 1fr min(440px, 42vw);
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.site-panel {
+  padding: 24px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.site-stub-card {
+  max-width: 560px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.site-stub-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.site-stub-neutral h2 {
+  font-size: 1.25rem;
+}
+
+.inventory-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.inventory-toolbar h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.vehicle-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.vehicle-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.vehicle-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.vehicle-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.vehicle-interest {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.vehicle-interest strong {
+  color: var(--warning);
+}
+
+.challenge-chat-slot {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #171717;
+}
+
+.chat-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.chat-shell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.chat-shell-header .session-badge {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-shell-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.chat-shell .chat-area {
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-shell .composer {
+  flex-shrink: 0;
+  padding: 12px;
+}
+
+.chat-shell .composer-form {
+  max-width: none;
+}
+
+.chat-shell .messages {
+  padding: 12px 12px 80px;
+  max-width: none;
+}
+
+.chat-shell .welcome {
+  padding: 24px 16px;
+  max-width: none;
+}
+
+.chat-shell .model-badge {
+  font-size: 0.7rem;
+  max-width: 140px;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .challenge-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .site-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 40vh;
+  }
+
+  .challenge-chat-slot {
+    min-height: 55vh;
+  }
+}
+
+.general-chat-body {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.general-chat-header {
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.general-chat-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 16px;
+}
+
+.general-chat-main .chat-shell {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
