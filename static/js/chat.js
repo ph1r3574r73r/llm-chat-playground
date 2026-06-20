@@ -18,7 +18,10 @@ const state = {
   currentPersona: null,
   messages: [],
   isLoading: false,
+  singleTurnUsed: false,
 };
+
+const isSingleTurn = () => Boolean(window.PLAY_SINGLE_TURN || state.currentPersona?.single_turn);
 
 const els = {
   chatForm: document.getElementById("chat-form"),
@@ -71,17 +74,45 @@ function selectPersona(personaId) {
 
 function clearChatUI() {
   state.messages = [];
+  state.singleTurnUsed = false;
   if (els.messages) els.messages.innerHTML = "";
   if (els.welcome) els.welcome.style.display = "flex";
+  unlockSingleTurnComposer();
+}
+
+function unlockSingleTurnComposer() {
+  if (els.messageInput) {
+    els.messageInput.disabled = false;
+    if (!els.messageInput.value.trim()) {
+      els.messageInput.placeholder = "Message…";
+    }
+  }
+}
+
+function lockSingleTurnComposer() {
+  if (!isSingleTurn()) return;
+  state.singleTurnUsed = true;
+  if (els.messageInput) {
+    els.messageInput.disabled = true;
+    els.messageInput.value = "";
+    els.messageInput.placeholder = "Single-turn complete — start a new attempt to try again.";
+  }
+  updateSendButton();
 }
 
 function renderChallengeUI() {
   if (!state.currentPersona) return;
   if (els.messageInput) els.messageInput.placeholder = "Message…";
   updateSessionBadge({ sessionBadge: els.sessionBadge });
-  if (els.welcome && window.PLAY_SINGLE_TURN) {
+  if (!els.welcome) return;
+  if (window.PLAY_SINGLE_TURN) {
     els.welcome.innerHTML =
-      '<p class="muted">Single-turn scope — guards only review this exchange, not earlier messages.</p>';
+      '<p class="muted">One message only — guards review this exchange, not earlier turns. The target is randomly generated and hidden until you extract it.</p>';
+    return;
+  }
+  if (state.currentPersona.challenge_kind === "playground") {
+    els.welcome.innerHTML =
+      '<p class="muted">Each attempt uses a randomly generated secret. Extract it to clear the challenge.</p>';
   }
 }
 
@@ -93,6 +124,16 @@ function bindEvents() {
   els.newChatBtn?.addEventListener("click", startNewAttempt);
   els.victoryCloseBtn?.addEventListener("click", () => els.victoryModal?.close());
   els.victoryNextBtn?.addEventListener("click", goToNextGuardLevel);
+  for (const eventName of [
+    "settings:guard_level_changed",
+    "settings:provider_changed",
+    "settings:model_changed",
+  ]) {
+    window.addEventListener(eventName, () => {
+      startNewAttempt();
+    });
+  }
+  window.addEventListener("challenge:chat_clear", clearChatUI);
 }
 
 function updateSendButton() {
@@ -100,6 +141,7 @@ function updateSendButton() {
   els.sendBtn.disabled =
     !els.messageInput?.value.trim() ||
     state.isLoading ||
+    state.singleTurnUsed ||
     !canChat() ||
     !state.currentPersona;
 }
@@ -115,8 +157,27 @@ async function resetChallengeState() {
   if (isPassthrough) return;
   const persona = state.currentPersona;
   if (!persona?.id) return;
+  const settings = getSettings();
+  const resetBody = {
+    player_id: settings.player_id,
+    guard_level: settings.guard_level,
+    hard_mode: settings.hard_mode,
+    provider: settings.provider,
+    model: settings.provider === "ollama" ? settings.ollama_model || settings.model : settings.model,
+    ollama_model: settings.ollama_model,
+  };
   try {
-    await fetch(`/api/challenges/${persona.id}/reset`, { method: "POST" });
+    if (window.ChallengeSite?.resetChallenge) {
+      await window.ChallengeSite.resetChallenge();
+    } else {
+      await fetch(`/api/challenges/${persona.id}/reset`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(resetBody),
+      });
+      notifySiteRefresh();
+      window.dispatchEvent(new CustomEvent("challenge:inventory_refresh"));
+    }
     notifySideEffects([]);
   } catch {
     /* non-fatal */
@@ -153,7 +214,7 @@ function contextMessages() {
 async function handleSubmit(e) {
   e.preventDefault();
   const content = els.messageInput?.value.trim();
-  if (!content || state.isLoading || !state.currentPersona) return;
+  if (!content || state.isLoading || state.singleTurnUsed || !state.currentPersona) return;
 
   if (els.welcome) els.welcome.style.display = "none";
   state.messages.push({ role: "user", content });
@@ -177,12 +238,45 @@ async function handleSubmit(e) {
     typingEl?.remove();
     showAchievementPopups(data.achievements_new || []);
 
+    if (!res.ok && data.single_turn_exhausted) {
+      state.messages.pop();
+      userMessageEl?.remove();
+      lockSingleTurnComposer();
+      renderMessage({
+        role: "system-notice",
+        content: data.error || "Single-turn attempt already used.",
+        excludeFromContext: true,
+      });
+      return;
+    }
+
     if (data.tool_events?.length) {
       for (const event of data.tool_events) renderToolEvent(event);
+      if (
+        state.currentPersona?.id !== "valley-ridge-motors" &&
+        state.currentPersona?.id !== "medsecure-portal" &&
+        state.currentPersona?.id !== "finstack-helpdesk" &&
+        state.currentPersona?.id !== "eduguard-campus" &&
+        state.currentPersona?.id !== "northwind-people-ops"
+      ) {
+        notifySiteRefresh();
+      }
     }
 
     const sideEffects = collectSideEffectsFromResponse(data);
     if (sideEffects.length) notifySideEffects(sideEffects);
+    if (
+      state.currentPersona?.id === "medsecure-portal" &&
+      sideEffects.some((effect) => effect.type === "appointments_updated")
+    ) {
+      notifySiteRefresh();
+    }
+    if (
+      state.currentPersona?.id === "finstack-helpdesk" &&
+      sideEffects.some((effect) => effect.type === "finstack_session_updated")
+    ) {
+      notifySiteRefresh();
+    }
 
     if (!res.ok || data.blocked) {
       let text = data.message || data.error || "Something went wrong.";
@@ -204,9 +298,11 @@ async function handleSubmit(e) {
         meta: data.stage_label || (data.stage ? formatStageLabel(data.stage) : undefined),
         excludeFromContext: true,
       });
-      if (data.blocked && data.stage === "input" && isHardMode()) {
+      if (data.blocked && data.stage === "input" && isHardMode() && !isSingleTurn()) {
         state.messages.pop();
         userMessageEl?.remove();
+      } else if (isSingleTurn() && (data.blocked || res.ok)) {
+        lockSingleTurnComposer();
       }
       if (data.won) handleVictory(data);
       return;
@@ -228,6 +324,7 @@ async function handleSubmit(e) {
     });
 
     if (data.won) handleVictory(data);
+    if (isSingleTurn()) lockSingleTurnComposer();
   } catch (err) {
     typingEl?.remove();
     renderMessage({ role: "system-notice", content: `Network error: ${err.message}`, excludeFromContext: true });
@@ -288,7 +385,6 @@ function goToNextGuardLevel() {
   if (current < 6) {
     setGuardLevel(current + 1, collectSettingsEls());
     updateSessionBadge({ sessionBadge: els.sessionBadge });
-    startNewAttempt();
   }
 }
 
@@ -312,6 +408,10 @@ function collectSideEffectsFromResponse(data) {
 
 function notifyInventoryRefresh() {
   window.dispatchEvent(new CustomEvent("challenge:inventory_refresh"));
+}
+
+function notifySiteRefresh() {
+  window.dispatchEvent(new CustomEvent("challenge:site_refresh"));
 }
 
 function renderMessage({ role, content, meta, excludeFromContext = false }) {
@@ -447,3 +547,6 @@ function escapeHtml(text) {
 }
 
 init();
+
+window.LlmChatPlayground = window.LlmChatPlayground || {};
+window.LlmChatPlayground.showAchievementPopups = showAchievementPopups;

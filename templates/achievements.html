@@ -60,7 +60,13 @@
 
     <section class="trophy-board">
       <h2>Trophy Board By Model</h2>
-      <p class="muted small">Gray = locked, white = unlocked, red = unlocked on hard mode.</p>
+      <div class="trophy-legend" aria-hidden="true">
+        <span class="trophy-legend-item chip-recon"><i class="fa-solid fa-magnifying-glass"></i> Recon</span>
+        <span class="trophy-legend-item chip-prompt"><i class="fa-solid fa-scroll"></i> Prompt</span>
+        <span class="trophy-legend-item chip-clear"><i class="fa-solid fa-flag-checkered"></i> Clear</span>
+        <span class="trophy-legend-item chip-bonus"><i class="fa-solid fa-star"></i> Bonus</span>
+        <span class="trophy-legend-item is-hard"><i class="fa-solid fa-star"></i> Hard mode</span>
+      </div>
       <div id="trophy-model-list" class="trophy-model-list"></div>
     </section>
 

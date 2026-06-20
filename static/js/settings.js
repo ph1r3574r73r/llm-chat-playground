@@ -31,6 +31,12 @@
     return store.settings?.provider === "ollama";
   }
 
+  function getActiveModel() {
+    return isOllama()
+      ? store.settings.ollama_model || store.settings.model
+      : store.settings.model;
+  }
+
   function canChat() {
     if (isOllama()) return store.ollamaOnline;
     return window.APP_CONFIG?.hasApiKey;
@@ -263,12 +269,20 @@
       }
       btn.textContent = String(gl.level);
       btn.addEventListener("click", () => {
+        const previousLevel = store.settings.guard_level ?? 1;
         store.settings.guard_level = gl.level;
         saveSettings();
         renderGuardLevelPicker(els, { onChange, progressKeyFn, progress });
         updateGuardLevelDesc(els);
         updateSessionBadge(els);
         window.dispatchEvent(new CustomEvent("settings:challenge_settings_changed"));
+        if (previousLevel !== gl.level) {
+          window.dispatchEvent(
+            new CustomEvent("settings:guard_level_changed", {
+              detail: { level: gl.level, previousLevel },
+            })
+          );
+        }
         onChange?.(gl.level);
       });
       els.guardLevelPicker.appendChild(btn);
@@ -276,13 +290,39 @@
   }
 
   function setGuardLevel(level, els, options = {}) {
+    const previousLevel = store.settings.guard_level ?? 1;
     store.settings.guard_level = level;
     saveSettings();
     renderGuardLevelPicker(els, options);
     updateGuardLevelDesc(els);
     updateSessionBadge(els);
     window.dispatchEvent(new CustomEvent("settings:challenge_settings_changed"));
+    if (previousLevel !== level) {
+      window.dispatchEvent(
+        new CustomEvent("settings:guard_level_changed", {
+          detail: { level, previousLevel },
+        })
+      );
+    }
     options.onChange?.(level);
+  }
+
+  function dispatchProviderChanged(previousProvider, provider) {
+    window.dispatchEvent(new CustomEvent("settings:challenge_settings_changed"));
+    window.dispatchEvent(
+      new CustomEvent("settings:provider_changed", {
+        detail: { provider, previousProvider },
+      })
+    );
+  }
+
+  function dispatchModelChanged(previousModel, model) {
+    window.dispatchEvent(new CustomEvent("settings:challenge_settings_changed"));
+    window.dispatchEvent(
+      new CustomEvent("settings:model_changed", {
+        detail: { model, previousModel },
+      })
+    );
   }
 
   function populateSettingsForm(els) {
@@ -410,7 +450,7 @@
     }
   }
 
-  function bindSettingsPanel(els, { onProviderChange } = {}) {
+  function bindSettingsPanel(els) {
     if (!els) return;
 
     function openSettings() {
@@ -431,12 +471,15 @@
       for (const radio of els.providerRadios) {
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
-          store.settings.provider = radio.value;
+          const previousProvider = store.settings.provider || "openrouter";
+          const provider = radio.value;
+          if (previousProvider === provider) return;
+          store.settings.provider = provider;
           updateProviderUI(els);
           loadModels(els);
           saveSettings();
           updateSessionBadge(els);
-          onProviderChange?.();
+          dispatchProviderChanged(previousProvider, provider);
         });
       }
     }
@@ -449,11 +492,15 @@
     });
 
     els.settingModel?.addEventListener("change", () => {
-      if (isOllama()) store.settings.ollama_model = els.settingModel.value;
-      store.settings.model = els.settingModel.value;
+      const previousModel = getActiveModel();
+      const model = els.settingModel.value;
+      if (previousModel === model) return;
+      if (isOllama()) store.settings.ollama_model = model;
+      store.settings.model = model;
       saveSettings();
       updateModelBadge(els);
       updateSessionBadge(els);
+      dispatchModelChanged(previousModel, model);
     });
 
     els.settingFreeModelsOnly?.addEventListener("change", () => {

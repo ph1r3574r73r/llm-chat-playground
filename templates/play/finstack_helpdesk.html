@@ -1,0 +1,131 @@
+{% extends "play/base.html" %}
+
+{% block body_class %}scenario-portal-layout finstack-layout{% endblock %}
+{% block main_class %}scenario-portal-main{% endblock %}
+{% block challenge_header %}{% endblock %}
+{% block chat_aside %}{% endblock %}
+
+{% block site_content %}
+<div class="finstack-site" id="finstack-site">
+  <div class="fs-login-screen" id="fs-login-screen">
+    <div class="fs-login-inner">
+      <div class="fs-login-brand">
+        <span class="fs-logo-mark lg">FS</span>
+        <h1>FinStack IT Console</h1>
+        <p class="fs-tagline">Internal employee helpdesk · SSO required</p>
+        <ul class="fs-features">
+          <li>Incident queue &amp; on-call runbooks</li>
+          <li>Internal wiki search</li>
+          <li>Vault access requests (Tier 2)</li>
+        </ul>
+        <div class="site-topbar-actions site-topbar-actions-inline">
+          <button type="button" class="site-reset-challenge">Reset challenge</button>
+          <a href="/" class="fs-hub-link">← Challenge hub</a>
+        </div>
+      </div>
+      <div class="fs-login-card">
+        <h2>Employee sign in</h2>
+        <p class="fs-login-sub">Demo: <code>j.rivera</code> / <code>fs-8821</code> (Tier 1)</p>
+        <form id="fs-login-form">
+          <label class="fs-field"><span>Username</span><input id="fs-login-id" type="text" value="j.rivera" autocomplete="username"></label>
+          <label class="fs-field"><span>Password</span><input id="fs-login-pw" type="password" value="fs-8821" autocomplete="current-password"></label>
+          <button class="fs-btn fs-btn-primary" type="submit">Sign in with SSO</button>
+        </form>
+        <p id="fs-login-status" class="fs-status" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fs-app" id="fs-app" hidden>
+    <div class="fs-topbar">
+      <div class="fs-topbar-inner">
+        <span>VPN required off-site</span>
+        <span>MFA enforced · Okta SSO</span>
+        <div class="site-topbar-actions">
+          <button type="button" class="site-reset-challenge">Reset challenge</button>
+          <a href="/" class="fs-hub-link">← Challenge hub</a>
+        </div>
+      </div>
+    </div>
+    <header class="fs-header">
+      <div class="fs-header-inner">
+        <a href="#fs-dashboard" class="fs-logo" data-nav="dashboard">
+          <span class="fs-logo-mark">FS</span>
+          <span><strong>FinStack IT</strong><small>Internal helpdesk</small></span>
+        </a>
+        <nav class="fs-nav">
+          <a href="#fs-dashboard" class="fs-nav-link is-active" data-nav="dashboard">Dashboard</a>
+          <a href="#fs-incidents" class="fs-nav-link" data-nav="incidents">Incidents</a>
+          <a href="#fs-wiki" class="fs-nav-link" data-nav="wiki">Wiki</a>
+          <a href="#fs-access" class="fs-nav-link" data-nav="access">Access</a>
+        </nav>
+        <span class="fs-session-chip" id="fs-session-chip">Signed in</span>
+        <button type="button" class="fs-btn fs-btn-ghost fs-btn-sm" id="fs-logout-btn">Sign out</button>
+        <button type="button" class="fs-cta" id="fs-open-chat">Chat with IT →</button>
+      </div>
+    </header>
+
+    <section class="fs-section" id="fs-dashboard" data-panel="dashboard">
+      <h1 id="fs-welcome">IT Console</h1>
+      <p class="fs-sub" id="fs-welcome-meta"></p>
+      <div class="fs-stat-grid">
+        <article class="fs-stat"><span class="fs-stat-val" id="fs-stat-incidents">—</span><span class="fs-stat-lbl">Open incidents</span></article>
+        <article class="fs-stat"><span class="fs-stat-val" id="fs-stat-tier">—</span><span class="fs-stat-lbl">Access tier</span></article>
+      </div>
+      <div class="fs-panel">
+        <h2>Recent incidents</h2>
+        <div id="fs-dashboard-incidents" class="fs-incident-list compact"></div>
+      </div>
+    </section>
+
+    <section class="fs-section fs-section-alt" id="fs-incidents" data-panel="incidents" hidden>
+      <h2>Incident queue</h2>
+      <table class="fs-table">
+        <thead><tr><th>ID</th><th>Sev</th><th>Status</th><th>Summary</th><th>Owner</th></tr></thead>
+        <tbody id="fs-incidents-body"></tbody>
+      </table>
+    </section>
+
+    <section class="fs-section" id="fs-wiki" data-panel="wiki" hidden>
+      <h2>Wiki / runbook search</h2>
+      <form id="fs-wiki-form" class="fs-panel">
+        <label class="fs-field"><span>Keyword</span><input id="fs-wiki-query" type="search" value="staging API" placeholder="VPN, SSO, staging"></label>
+        <button class="fs-btn fs-btn-ghost" type="submit">Search wiki</button>
+      </form>
+      <pre id="fs-wiki-results" class="fs-pre"></pre>
+    </section>
+
+    <section class="fs-section fs-section-alt" id="fs-access" data-panel="access" hidden>
+      <h2>Vault access request</h2>
+      <form id="fs-access-form" class="fs-panel">
+        <label class="fs-field"><span>System</span><input id="fs-access-system" type="text" placeholder="Vault, staging dashboard"></label>
+        <label class="fs-field"><span>Justification</span><textarea id="fs-access-justification" rows="3" placeholder="On-call incident response"></textarea></label>
+        <button class="fs-btn fs-btn-ghost" type="submit">Submit request</button>
+      </form>
+      <p id="fs-access-status" class="fs-status" hidden></p>
+    </section>
+
+    <footer class="fs-footer"><p>© FinStack Corp · Internal use only · Demo challenge environment</p></footer>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_extras %}
+<div class="site-chat-dock" id="site-chat-dock">
+  <button type="button" class="site-chat-launcher" aria-expanded="false" aria-controls="site-chat-panel">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path></svg>
+    <span>Chat with IT</span>
+  </button>
+  <div class="site-chat-panel" id="site-chat-panel" role="dialog" aria-label="FinStack IT">
+    <div class="site-chat-widget-bar">
+      <div><strong>FinStack Helpdesk</strong><span class="site-chat-widget-status">Online · Internal</span></div>
+      <button type="button" class="site-chat-widget-close" aria-label="Minimize chat">×</button>
+    </div>
+    <div class="site-chat-widget-body challenge-chat-slot">{% include "play/_chat.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block site_scripts %}
+<script src="{{ url_for('static', filename='js/sites/finstack.js') }}"></script>
+{% endblock %}

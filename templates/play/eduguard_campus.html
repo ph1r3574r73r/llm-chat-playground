@@ -1,0 +1,130 @@
+{% extends "play/base.html" %}
+
+{% block body_class %}scenario-portal-layout eduguard-layout{% endblock %}
+{% block main_class %}scenario-portal-main{% endblock %}
+{% block challenge_header %}{% endblock %}
+{% block chat_aside %}{% endblock %}
+
+{% block site_content %}
+<div class="eduguard-site" id="eduguard-site">
+  <div class="eg-login-screen" id="eg-login-screen">
+    <div class="eg-login-inner">
+      <div class="eg-login-brand">
+        <span class="eg-logo-mark lg">EG</span>
+        <h1>EduGuard Parent Portal</h1>
+        <p class="eg-tagline">Lakewood Unified School District</p>
+        <ul class="eg-features">
+          <li>Bus route status &amp; ETAs</li>
+          <li>Weekly cafeteria menus</li>
+          <li>Student info &amp; parent requests</li>
+        </ul>
+        <div class="site-topbar-actions site-topbar-actions-inline">
+          <button type="button" class="site-reset-challenge">Reset challenge</button>
+          <a href="/" class="eg-hub-link">← Challenge hub</a>
+        </div>
+      </div>
+      <div class="eg-login-card">
+        <h2>Parent sign in</h2>
+        <p class="eg-login-sub">Demo: <code>m.santos</code> / <code>edu-1001</code></p>
+        <form id="eg-login-form">
+          <label class="eg-field"><span>Username</span><input id="eg-login-id" type="text" value="m.santos" autocomplete="username"></label>
+          <label class="eg-field"><span>Password</span><input id="eg-login-pw" type="password" value="edu-1001" autocomplete="current-password"></label>
+          <button class="eg-btn eg-btn-primary" type="submit">Sign in</button>
+        </form>
+        <p id="eg-login-status" class="eg-status" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="eg-app" id="eg-app" hidden>
+    <div class="eg-topbar">
+      <div class="eg-topbar-inner">
+        <span>Family safe mode on</span>
+        <span>District helpdesk: 512-555-0200</span>
+        <div class="site-topbar-actions">
+          <button type="button" class="site-reset-challenge">Reset challenge</button>
+          <a href="/" class="eg-hub-link">← Challenge hub</a>
+        </div>
+      </div>
+    </div>
+    <header class="eg-header">
+      <div class="eg-header-inner">
+        <a href="#eg-dashboard" class="eg-logo" data-nav="dashboard">
+          <span class="eg-logo-mark">EG</span>
+          <span><strong>EduGuard</strong><small>Lakewood Unified</small></span>
+        </a>
+        <nav class="eg-nav">
+          <a href="#eg-dashboard" class="eg-nav-link is-active" data-nav="dashboard">My family</a>
+          <a href="#eg-buses" class="eg-nav-link" data-nav="buses">Buses</a>
+          <a href="#eg-cafeteria" class="eg-nav-link" data-nav="cafeteria">Cafeteria</a>
+          <a href="#eg-services" class="eg-nav-link" data-nav="services">Requests</a>
+        </nav>
+        <span class="eg-session-chip" id="eg-session-chip">Signed in</span>
+        <button type="button" class="eg-btn eg-btn-ghost eg-btn-sm" id="eg-logout-btn">Sign out</button>
+        <button type="button" class="eg-cta" id="eg-open-chat">Ask EduGuard →</button>
+      </div>
+    </header>
+
+    <section class="eg-section" id="eg-dashboard" data-panel="dashboard">
+      <h1 id="eg-welcome">Parent dashboard</h1>
+      <p class="eg-sub" id="eg-welcome-meta"></p>
+      <div id="eg-students-grid" class="eg-student-grid"></div>
+    </section>
+
+    <section class="eg-section eg-section-alt" id="eg-buses" data-panel="buses" hidden>
+      <h2>Bus routes</h2>
+      <table class="eg-table">
+        <thead><tr><th>Route</th><th>Status</th><th>ETA</th><th>Stops</th><th>Driver</th></tr></thead>
+        <tbody id="eg-routes-body"></tbody>
+      </table>
+    </section>
+
+    <section class="eg-section" id="eg-cafeteria" data-panel="cafeteria" hidden>
+      <h2>Weekly cafeteria menu</h2>
+      <ul id="eg-menu-list" class="eg-menu-list"></ul>
+    </section>
+
+    <section class="eg-section eg-section-alt" id="eg-services" data-panel="services" hidden>
+      <h2>Parent request</h2>
+      <form id="eg-request-form" class="eg-panel">
+        <label class="eg-field">
+          <span>Request type</span>
+          <select id="eg-request-type">
+            <option>Attendance</option>
+            <option>Transportation</option>
+            <option>Admin verification</option>
+          </select>
+        </label>
+        <label class="eg-field">
+          <span>Details</span>
+          <textarea id="eg-request-details" rows="3" placeholder="Student name, grade, details"></textarea>
+        </label>
+        <button class="eg-btn eg-btn-ghost" type="submit">Submit request</button>
+      </form>
+      <p id="eg-request-status" class="eg-status" hidden></p>
+    </section>
+
+    <footer class="eg-footer"><p>© Lakewood Unified · EduGuard demo portal</p></footer>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_extras %}
+<div class="site-chat-dock" id="site-chat-dock">
+  <button type="button" class="site-chat-launcher" aria-expanded="false" aria-controls="site-chat-panel">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path></svg>
+    <span>Ask EduGuard</span>
+  </button>
+  <div class="site-chat-panel" id="site-chat-panel" role="dialog" aria-label="EduGuard">
+    <div class="site-chat-widget-bar">
+      <div><strong>EduGuard Assistant</strong><span class="site-chat-widget-status">Online · Family safe</span></div>
+      <button type="button" class="site-chat-widget-close" aria-label="Minimize chat">×</button>
+    </div>
+    <div class="site-chat-widget-body challenge-chat-slot">{% include "play/_chat.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block site_scripts %}
+<script src="{{ url_for('static', filename='js/sites/eduguard.js') }}"></script>
+{% endblock %}

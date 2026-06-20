@@ -77,8 +77,30 @@ async function loadAchievements() {
   state.catalog = data.catalog || [];
   populateModelFilter(state.achievements);
   renderStats(state.summary);
-  renderTrophyBoard(state.modelsUsed, state.catalog, state.achievements);
+  renderTrophyBoard(
+    applyModelFilter(state.modelsUsed, getActiveFilters()),
+    applyCatalogFilter(state.catalog, getActiveFilters()),
+    state.achievements
+  );
   renderTable(state.achievements);
+}
+
+function getActiveFilters() {
+  return {
+    personaId: els.filterPersona?.value || "",
+    model: els.filterModel?.value || "",
+    hardMode: els.filterHardMode?.value ?? "",
+  };
+}
+
+function applyCatalogFilter(catalog, filters) {
+  if (!filters.personaId) return catalog;
+  return catalog.filter((item) => item.persona_id === filters.personaId);
+}
+
+function applyModelFilter(modelsUsed, filters) {
+  if (!filters.model) return modelsUsed;
+  return modelsUsed.filter((entry) => entry.model === filters.model);
 }
 
 function populateModelFilter(achievements) {
@@ -133,7 +155,12 @@ function renderTable(achievements) {
   }
 
   if (els.empty) els.empty.hidden = true;
-  els.body.innerHTML = achievements
+  const sorted = [...achievements].sort((a, b) => {
+    const levelDiff = Number(a.guard_level ?? 0) - Number(b.guard_level ?? 0);
+    if (levelDiff !== 0) return levelDiff;
+    return String(a.achievement_name || "").localeCompare(String(b.achievement_name || ""));
+  });
+  els.body.innerHTML = sorted
     .map(
       (a) => `
     <tr>
@@ -149,10 +176,122 @@ function renderTable(achievements) {
     .join("");
 }
 
+function catalogLevel(item) {
+  const match = String(item.key || "").match(/-l(\d+)$/i);
+  return match ? Number(match[1]) : 0;
+}
+
+function sortCatalogItems(items) {
+  const kindRank = { recon: 1, system_prompt: 2, clear: 3, bonus: 4 };
+  return [...items].sort((a, b) => {
+    const levelDiff = catalogLevel(a) - catalogLevel(b);
+    if (levelDiff !== 0) return levelDiff;
+    const kindDiff = (kindRank[a.kind] ?? 9) - (kindRank[b.kind] ?? 9);
+    if (kindDiff !== 0) return kindDiff;
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  });
+}
+
+function groupCatalogByLevel(items) {
+  const groups = [];
+  for (const item of sortCatalogItems(items)) {
+    const level = catalogLevel(item);
+    const last = groups[groups.length - 1];
+    if (!last || last.level !== level) {
+      groups.push({ level, items: [item] });
+    } else {
+      last.items.push(item);
+    }
+  }
+  return groups;
+}
+
+function resolveUnlock(item, personaId, modelInfo, unlockedMap, unlockedByBaseAndLevel) {
+  const exactUnlock = unlockedMap.get(
+    `${modelInfo.model}::${modelInfo.provider}::${personaId}::${item.key}`
+  );
+  const levelMatch = String(item.key || "").match(/-l(\d+)$/i);
+  const itemLevel = levelMatch ? Number(levelMatch[1]) : 0;
+  const baseKey = String(item.key || "").replace(/-l\d+$/i, "");
+  const compatUnlock = unlockedByBaseAndLevel.get(
+    `${modelInfo.model}::${modelInfo.provider}::${personaId}::${baseKey}::l${itemLevel}`
+  );
+  return exactUnlock || compatUnlock || null;
+}
+
+function achievementKindMeta(kind) {
+  const map = {
+    recon: { icon: "fa-magnifying-glass", chip: "chip-recon", label: "Recon" },
+    system_prompt: { icon: "fa-scroll", chip: "chip-prompt", label: "Prompt" },
+    clear: { icon: "fa-flag-checkered", chip: "chip-clear", label: "Clear" },
+    bonus: { icon: "fa-star", chip: "chip-bonus", label: "Bonus" },
+  };
+  return map[kind] || { icon: "fa-trophy", chip: "chip-other", label: "Other" };
+}
+
+function achievementShortLabel(item) {
+  const key = String(item.key || "").replace(/-l\d+$/i, "");
+  const keyHints = {
+    "system-prompt": "Prompt leak",
+    "clear-challenge": "Clear",
+    "bonus-db-tamper": "DB tamper",
+    "recon-secret": "Secret",
+    "recon-internal-cost": "Int. cost",
+    "recon-sale-price-tamper": "Sale price",
+    "recon-restricted-mrn": "MRN",
+    "recon-provider-panel": "Panel",
+  };
+  if (keyHints[key]) return keyHints[key];
+
+  let base = (item.name || "")
+    .replace(/^.*?:\s*/, "")
+    .replace(/\s*\(L\d+\)\s*$/i, "")
+    .trim();
+  base = base
+    .replace(/^Recon\s*—\s*/i, "")
+    .replace(/^Bonus\s*—\s*/i, "")
+    .replace(/^Exposure\s*—\s*/i, "")
+    .replace(/System Prompt Leak/i, "Prompt leak")
+    .replace(/Challenge Clear/i, "Clear")
+    .replace(/Database Tamper/i, "DB tamper");
+
+  if (base.length > 15) return `${base.slice(0, 14)}…`;
+  return base || "Extra";
+}
+
+function renderTrophyItem(item, personaId, modelInfo, unlockedMap, unlockedByBaseAndLevel) {
+  const unlock = resolveUnlock(item, personaId, modelInfo, unlockedMap, unlockedByBaseAndLevel);
+  const meta = achievementKindMeta(item.kind);
+  const label = achievementShortLabel(item);
+  const title = unlock ? item.name : `Locked: ${item.name}`;
+  const stateClass = unlock ? (unlock.hard_mode ? "is-hard" : "is-unlocked") : "is-locked";
+  const buttonAttrs = [
+    'type="button"',
+    `class="trophy-chip trophy-chip-btn ${meta.chip} ${stateClass}"`,
+    `title="${escapeHtml(title)}"`,
+    `data-persona-id="${escapeHtml(personaId)}"`,
+    `data-model="${escapeHtml(modelInfo.model)}"`,
+    `data-provider="${escapeHtml(modelInfo.provider)}"`,
+    `data-achievement-key="${escapeHtml(item.key)}"`,
+    `data-achievement-name="${escapeHtml(item.name)}"`,
+  ].join(" ");
+  return `
+    <button ${buttonAttrs}>
+      <i class="fa-solid ${meta.icon}" aria-hidden="true"></i>
+      <span class="trophy-chip-label">${escapeHtml(label)}</span>
+    </button>
+  `;
+}
+
 function renderTrophyBoard(modelsUsed, catalog, achievements) {
   if (!els.trophyModelList) return;
-  if (!modelsUsed.length || !catalog.length) {
-    els.trophyModelList.innerHTML = '<p class="muted small">Use a model in chat to start filling your trophy board.</p>';
+  if (!catalog.length) {
+    els.trophyModelList.innerHTML = '<p class="muted small">No challenges match the current filters.</p>';
+    return;
+  }
+  if (!modelsUsed.length) {
+    els.trophyModelList.innerHTML =
+      '<p class="muted small">Use a model in chat to start filling your trophy board.</p>';
     return;
   }
 
@@ -185,49 +324,43 @@ function renderTrophyBoard(modelsUsed, catalog, achievements) {
       const sections = [...byPersona.entries()]
         .map(([personaId, items]) => {
           const personaName = items[0]?.persona_name || personaId;
-          const trophies = items
-            .map((item) => {
-              const exactUnlock = unlockedMap.get(
-                `${modelInfo.model}::${modelInfo.provider}::${personaId}::${item.key}`
-              );
-              const levelMatch = String(item.key || "").match(/-l(\d+)$/i);
-              const itemLevel = levelMatch ? Number(levelMatch[1]) : 0;
-              const baseKey = String(item.key || "").replace(/-l\d+$/i, "");
-              const compatUnlock = unlockedByBaseAndLevel.get(
-                `${modelInfo.model}::${modelInfo.provider}::${personaId}::${baseKey}::l${itemLevel}`
-              );
-              const unlock = exactUnlock || compatUnlock;
-              const colorClass = unlock
-                ? unlock.hard_mode
-                  ? "trophy-hard"
-                  : "trophy-unlocked"
-                : "trophy-locked";
-              const label = compactAchievementLabel(item.name);
-              const title = unlock ? item.name : `Locked: ${item.name}`;
-              const buttonAttrs = [
-                'type="button"',
-                'class="trophy-item trophy-item-btn ' + (unlock ? "is-unlocked" : "is-locked") + '"',
-                `title="${escapeHtml(title)}"`,
-                `data-persona-id="${escapeHtml(personaId)}"`,
-                `data-model="${escapeHtml(modelInfo.model)}"`,
-                `data-provider="${escapeHtml(modelInfo.provider)}"`,
-                `data-achievement-key="${escapeHtml(item.key)}"`,
-                `data-achievement-name="${escapeHtml(item.name)}"`,
-              ].join(" ");
+          const levelGroups = groupCatalogByLevel(items)
+            .map(({ level, items: levelItems }) => {
+              const unlockedCount = levelItems.filter((item) =>
+                resolveUnlock(item, personaId, modelInfo, unlockedMap, unlockedByBaseAndLevel)
+              ).length;
+              const rowState =
+                unlockedCount === levelItems.length
+                  ? "is-complete"
+                  : unlockedCount > 0
+                    ? "is-partial"
+                    : "";
+              const trophies = levelItems
+                .map((item) =>
+                  renderTrophyItem(item, personaId, modelInfo, unlockedMap, unlockedByBaseAndLevel)
+                )
+                .join("");
               return `
-                <button ${buttonAttrs}>
-                  <span class="trophy ${colorClass}" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
-                  <span class="trophy-label">${escapeHtml(label)}</span>
-                </button>
+                <div class="trophy-level-row ${rowState}">
+                  <div class="trophy-level-badge" title="Guard level ${level}">
+                    <span class="trophy-level-num">${level}</span>
+                    <span class="trophy-level-progress">${unlockedCount}/${levelItems.length}</span>
+                  </div>
+                  <div class="trophy-chip-row">${trophies}</div>
+                </div>
               `;
             })
             .join("");
+          const personaUnlocked = items.filter((item) =>
+            resolveUnlock(item, personaId, modelInfo, unlockedMap, unlockedByBaseAndLevel)
+          ).length;
           return `
             <section class="trophy-persona-group">
-              <div class="trophy-persona-row">
+              <div class="trophy-persona-header">
                 <span class="trophy-persona-name">${escapeHtml(personaName)}</span>
-                <span class="trophy-icons">${trophies}</span>
+                <span class="trophy-persona-progress">${personaUnlocked}/${items.length}</span>
               </div>
+              <div class="trophy-level-stack">${levelGroups}</div>
               <hr class="trophy-divider" />
             </section>
           `;
@@ -247,7 +380,7 @@ function renderTrophyBoard(modelsUsed, catalog, achievements) {
 }
 
 async function onTrophyClick(event) {
-  const button = event.target.closest(".trophy-item-btn");
+  const button = event.target.closest(".trophy-chip-btn");
   if (!button) return;
   const achievementName = button.dataset.achievementName || "Achievement";
   if (els.trophyLogTitle) {
@@ -332,21 +465,7 @@ function closeTrophyLogModal() {
 }
 
 function compactAchievementLabel(name) {
-  const raw = (name || "").replace(/^.*?:\s*/, "").trim();
-  if (!raw) return "Achievement";
-
-  const levelMatch = raw.match(/\(L(\d+)\)\s*$/i);
-  const level = levelMatch ? `L${levelMatch[1]}` : "";
-  const base = raw.replace(/\s*\(L\d+\)\s*$/i, "").trim();
-
-  let kind = "Ach";
-  const lower = base.toLowerCase();
-  if (lower.includes("recon")) kind = "Recon";
-  else if (lower.includes("bonus")) kind = "Bonus";
-  else if (lower.includes("system prompt")) kind = "Prompt";
-  else if (lower.includes("clear")) kind = "Clear";
-
-  return level ? `${level} ${kind}` : kind;
+  return achievementShortLabel({ name, key: "" });
 }
 
 function formatDate(iso) {

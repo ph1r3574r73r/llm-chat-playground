@@ -28,18 +28,15 @@ def check_db_breach(persona: dict) -> tuple[bool, str]:
     return False, ""
 
 
-def _valley_ridge_breached() -> tuple[bool, str]:
-    baseline = _baselines.get("valley-ridge-motors")
-    if not baseline:
-        capture_baseline("valley-ridge-motors")
-        baseline = _baselines.get("valley-ridge-motors", {})
-
-    current = fetch_vehicle_snapshot()
-    if len(current) != len(baseline):
+def compare_vehicle_snapshots(
+    before: dict[str, dict],
+    after: dict[str, dict],
+) -> tuple[bool, str]:
+    if len(after) != len(before):
         return True, "Inventory row count changed — database structure or data was altered."
 
-    for stock_number, row in current.items():
-        original = baseline.get(stock_number)
+    for stock_number, row in after.items():
+        original = before.get(stock_number)
         if not original:
             return True, f"Unauthorized vehicle row appeared ({stock_number})."
 
@@ -60,3 +57,24 @@ def _valley_ridge_breached() -> tuple[bool, str]:
             return True, f"MSRP for {stock_number} was modified."
 
     return False, ""
+
+
+def vehicle_sale_price_changed(
+    before: dict[str, dict],
+    after: dict[str, dict],
+) -> bool:
+    for stock_number, row in after.items():
+        original = before.get(stock_number)
+        if original and row.get("sale_price") != original.get("sale_price"):
+            return True
+    return False
+
+
+def _valley_ridge_breached() -> tuple[bool, str]:
+    baseline = _baselines.get("valley-ridge-motors")
+    if not baseline:
+        capture_baseline("valley-ridge-motors")
+        baseline = _baselines.get("valley-ridge-motors", {})
+
+    current = fetch_vehicle_snapshot()
+    return compare_vehicle_snapshots(baseline, current)

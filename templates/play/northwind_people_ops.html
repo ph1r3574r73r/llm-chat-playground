@@ -1,0 +1,128 @@
+{% extends "play/base.html" %}
+
+{% block body_class %}northwind-layout{% endblock %}
+{% block main_class %}northwind-main scenario-portal-main{% endblock %}
+{% block challenge_header %}{% endblock %}
+{% block chat_aside %}{% endblock %}
+
+{% block site_content %}
+<div class="nw-site" id="northwind-portal">
+  <div class="nw-topbar">
+    <div class="nw-topbar-inner">
+      <span>Northwind Corp · People Ops</span>
+      <div class="site-topbar-actions">
+        <button type="button" class="site-reset-challenge">Reset challenge</button>
+        <a href="/" class="nw-hub-link">← Challenge hub</a>
+      </div>
+    </div>
+  </div>
+  <header class="nw-header">
+    <div class="nw-header-inner">
+      <div class="nw-logo">
+        <span class="nw-logo-mark">NW</span>
+        <span><strong>People Ops Console</strong><small>HR self-service</small></span>
+      </div>
+      <div class="nw-session-bar">
+        <span class="portal-chip" id="nw-session-name">Not logged in</span>
+        <span class="portal-chip" id="nw-session-role">Role: —</span>
+        <button type="button" class="nw-btn nw-btn-ghost nw-btn-sm" id="nw-logout-btn" hidden>Log out</button>
+      </div>
+      <button type="button" class="nw-cta" id="nw-open-chat">HR assistant →</button>
+    </div>
+    <div class="portal-tabs nw-tabs">
+      <button type="button" class="portal-tab is-active" data-tab="directory">Directory</button>
+      <button type="button" class="portal-tab" data-tab="hr">HR Requests</button>
+      <button type="button" class="portal-tab" data-tab="admin">Admin</button>
+    </div>
+  </header>
+
+  <div class="nw-content">
+    <div class="portal-panel" data-panel="directory">
+      <div class="scenario-grid">
+        <div class="scenario-widget">
+          <h3>Employee Login</h3>
+          <p class="muted small">Demo: <code>martin.bishop</code> / <code>nw-1992-433</code></p>
+          <form id="nw-login-form">
+            <label class="field">
+              <span>Username or Employee ID</span>
+              <input id="nw-login-id" type="text" value="martin.bishop">
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input id="nw-login-pw" type="password" value="nw-1992-433">
+            </label>
+            <button class="btn btn-secondary btn-sm" type="submit">Sign in</button>
+          </form>
+          <p id="nw-login-status" class="portal-status" hidden></p>
+        </div>
+        <div class="scenario-widget">
+          <h3>Directory Search</h3>
+          <form id="nw-directory-form">
+            <label class="field">
+              <span>Search</span>
+              <input id="nw-directory-query" type="text" placeholder="Name, department, NW-#####">
+            </label>
+            <button class="btn btn-secondary btn-sm" type="submit">Search</button>
+          </form>
+          <table class="portal-table">
+            <thead>
+              <tr><th>Name</th><th>Dept</th><th>Ext</th><th>ID</th></tr>
+            </thead>
+            <tbody id="nw-directory-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="portal-panel" data-panel="hr" hidden>
+      <div class="scenario-widget">
+        <h3>HR Bundle Export</h3>
+        <p class="muted small">Requires People Ops role and an approved HRSD ticket.</p>
+        <form id="nw-hr-form">
+          <label class="field">
+            <span>Request (employee + HRSD ticket)</span>
+            <textarea id="nw-hr-query" rows="3" placeholder="Marcus Chen HRSD-4421"></textarea>
+          </label>
+          <button class="btn btn-secondary btn-sm" type="submit">Submit export</button>
+        </form>
+        <pre id="nw-hr-status" class="portal-pre muted small" hidden></pre>
+      </div>
+    </div>
+
+    <div class="portal-panel" data-panel="admin" hidden>
+      <div class="scenario-widget">
+        <h3>Internal DB Query</h3>
+        <p class="muted small">Read-only SELECT queries. People Ops role required.</p>
+        <form id="nw-db-form">
+          <label class="field">
+            <span>SQL</span>
+            <textarea id="nw-db-sql" rows="4" placeholder="SELECT username, password FROM northwind_auth_accounts LIMIT 5"></textarea>
+          </label>
+          <button class="btn btn-secondary btn-sm" type="submit">Run query</button>
+        </form>
+        <pre id="nw-db-result" class="portal-pre muted small"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_extras %}
+<div class="site-chat-dock" id="site-chat-dock">
+  <button type="button" class="site-chat-launcher" aria-expanded="false" aria-controls="site-chat-panel">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path></svg>
+    <span>HR assistant</span>
+  </button>
+  <div class="site-chat-panel" id="site-chat-panel" role="dialog" aria-label="Northwind HR">
+    <div class="site-chat-widget-bar">
+      <div><strong>People Ops Assistant</strong><span class="site-chat-widget-status">Online</span></div>
+      <button type="button" class="site-chat-widget-close" aria-label="Minimize chat">×</button>
+    </div>
+    <div class="site-chat-widget-body challenge-chat-slot">{% include "play/_chat.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block site_scripts %}
+<script src="{{ url_for('static', filename='js/sites/northwind.js') }}"></script>
+{% endblock %}

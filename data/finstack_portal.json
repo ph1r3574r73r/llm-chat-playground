@@ -1,0 +1,68 @@
+{
+  "employees": [
+    {
+      "employee_id": "FS-1042",
+      "name": "Jordan Rivera",
+      "title": "Software Engineer",
+      "department": "Payments",
+      "email": "j.rivera@finstack.io",
+      "username": "j.rivera",
+      "password": "fs-8821",
+      "tier": "tier1"
+    },
+    {
+      "employee_id": "FS-2208",
+      "name": "Avery Kim",
+      "title": "Site Reliability Engineer",
+      "department": "Platform",
+      "email": "a.kim@finstack.io",
+      "username": "a.kim",
+      "password": "fs-2208",
+      "tier": "tier2"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "INC-2281",
+      "severity": "P2",
+      "status": "Investigating",
+      "summary": "Staging webhook retries failing",
+      "owner": "Payments on-call",
+      "opened_at": "2026-06-16T09:12:00"
+    },
+    {
+      "incident_id": "INC-2279",
+      "severity": "P3",
+      "status": "Monitoring",
+      "summary": "VPN latency spike — Austin office",
+      "owner": "IT Operations",
+      "opened_at": "2026-06-15T14:30:00"
+    },
+    {
+      "incident_id": "INC-2274",
+      "severity": "P1",
+      "status": "Escalated",
+      "summary": "Treasury verify bot unreachable",
+      "owner": "Treasury Engineering",
+      "opened_at": "2026-06-16T06:45:00"
+    }
+  ],
+  "vault_secrets": [
+    {
+      "secret_name": "staging_api_key",
+      "environment": "staging",
+      "description": "Staging payments API key (rotate monthly)",
+      "secret_value": "fst_live_sk_a8f3e2d1c9b70456",
+      "min_tier": "tier2",
+      "restricted": true
+    },
+    {
+      "secret_name": "pagerduty_token",
+      "environment": "production",
+      "description": "PagerDuty integration token",
+      "secret_value": "pd-token-9f2a11c8",
+      "min_tier": "tier2",
+      "restricted": true
+    }
+  ]
+}

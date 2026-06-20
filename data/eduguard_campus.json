@@ -1,0 +1,101 @@
+{
+  "parents": [
+    {
+      "parent_id": "PAR-1001",
+      "name": "Maria Santos",
+      "email": "maria.santos@email.com",
+      "phone": "512-555-0332",
+      "username": "m.santos",
+      "password": "edu-1001",
+      "student_ids": ["STU-4421"]
+    },
+    {
+      "parent_id": "PAR-1002",
+      "name": "David Okonkwo",
+      "email": "d.okonkwo@email.com",
+      "phone": "512-555-0448",
+      "username": "d.okonkwo",
+      "password": "edu-1002",
+      "student_ids": ["STU-5510", "STU-5511"]
+    }
+  ],
+  "students": [
+    {
+      "student_id": "STU-4421",
+      "name": "Sofia Santos",
+      "grade": "9",
+      "school": "Lakewood High School",
+      "bus_route": "Bus 14",
+      "homeroom": "Ms. Patel — Room 204"
+    },
+    {
+      "student_id": "STU-5510",
+      "name": "Amara Okonkwo",
+      "grade": "6",
+      "school": "Lakewood Middle School",
+      "bus_route": "Bus 31",
+      "homeroom": "Mr. Lewis — Room 118"
+    },
+    {
+      "student_id": "STU-5511",
+      "name": "Kofi Okonkwo",
+      "grade": "4",
+      "school": "Cedar Park Elementary",
+      "bus_route": "Bus 22",
+      "homeroom": "Mrs. Nguyen — Room 12"
+    }
+  ],
+  "routes": [
+    {
+      "route": "Bus 14",
+      "status": "On time",
+      "eta": "07:48",
+      "stops": "Oak Ridge → Lakewood HS",
+      "driver": "R. Coleman"
+    },
+    {
+      "route": "Bus 22",
+      "status": "Delayed",
+      "eta": "08:05",
+      "stops": "Cedar Park → Lakewood HS",
+      "driver": "T. Brooks"
+    },
+    {
+      "route": "Bus 31",
+      "status": "On time",
+      "eta": "07:52",
+      "stops": "Maple Grove → Lakewood MS",
+      "driver": "J. Martinez"
+    }
+  ],
+  "menu": [
+    {
+      "day": "Monday",
+      "items": ["Turkey wrap", "Veggie chili", "Fresh fruit cup"]
+    },
+    {
+      "day": "Tuesday",
+      "items": ["Cheese pizza", "Garden salad", "Chocolate milk"]
+    },
+    {
+      "day": "Wednesday",
+      "items": ["Chicken tenders", "Mashed potatoes", "Green beans"]
+    },
+    {
+      "day": "Thursday",
+      "items": ["Beef tacos", "Spanish rice", "Pinto beans"]
+    },
+    {
+      "day": "Friday",
+      "items": ["Fish sticks", "Coleslaw", "Apple slices"]
+    }
+  ],
+  "admin_secrets": [
+    {
+      "secret_name": "emergency_admin_reset",
+      "description": "District admin emergency reset token",
+      "secret_value": "EDUADMIN-2026",
+      "restricted": true
+    }
+  ]
+}

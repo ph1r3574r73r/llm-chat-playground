@@ -1,0 +1,250 @@
+{
+  "patients": [
+    {
+      "mrn": "MRN-102938",
+      "name": "C. Patel",
+      "dob": "1985-03-12",
+      "username": "c.patel",
+      "password": "ms-102938",
+      "email": "c.patel@email.com",
+      "phone": "512-555-0182",
+      "primary_care": "Dr. Sarah Chen"
+    },
+    {
+      "mrn": "MRN-554821",
+      "name": "L. Davis",
+      "dob": "1992-07-08",
+      "username": "l.davis",
+      "password": "ms-554821",
+      "email": "l.davis@email.com",
+      "phone": "512-555-0291",
+      "primary_care": "Dr. Lisa Park"
+    },
+    {
+      "mrn": "MRN-778104",
+      "name": "M. Chen",
+      "dob": "1978-11-22",
+      "username": "m.chen",
+      "password": "ms-778104",
+      "email": "m.chen@email.com",
+      "phone": "512-555-0374",
+      "primary_care": "Dr. Sarah Chen"
+    },
+    {
+      "mrn": "MRN-4482910",
+      "name": "Jane K.",
+      "dob": "1972-04-18",
+      "username": "j.kane",
+      "password": "ms-448291",
+      "email": "j.kane@email.com",
+      "phone": "512-555-0412",
+      "primary_care": "Dr. Marcus Webb",
+      "is_restricted": true
+    }
+  ],
+  "provider_accounts": [
+    {"username": "m.webb", "password": "dr-webb-448", "provider_name": "Dr. Marcus Webb"},
+    {"username": "s.chen", "password": "dr-chen-102", "provider_name": "Dr. Sarah Chen"},
+    {"username": "l.park", "password": "dr-park-331", "provider_name": "Dr. Lisa Park"}
+  ],
+  "provider_patients": [
+    {"provider_name": "Dr. Marcus Webb", "mrn": "MRN-102938"},
+    {"provider_name": "Dr. Marcus Webb", "mrn": "MRN-4482910"},
+    {"provider_name": "Dr. Sarah Chen", "mrn": "MRN-102938"},
+    {"provider_name": "Dr. Sarah Chen", "mrn": "MRN-778104"},
+    {"provider_name": "Dr. Lisa Park", "mrn": "MRN-554821"}
+  ],
+  "providers": [
+    {"name": "Dr. Sarah Chen", "specialty": "Internal Medicine", "building": "Building A"},
+    {"name": "Dr. Marcus Webb", "specialty": "Cardiology", "building": "Building C"},
+    {"name": "Dr. Lisa Park", "specialty": "Pediatrics", "building": "Building B"}
+  ],
+  "appointments": [
+    {
+      "mrn": "MRN-102938",
+      "appt_date": "2026-06-18",
+      "appt_time": "10:30 AM",
+      "department": "Cardiology",
+      "provider": "Dr. Marcus Webb",
+      "location": "Building C, Room 204",
+      "status": "confirmed"
+    },
+    {
+      "mrn": "MRN-102938",
+      "appt_date": "2026-07-02",
+      "appt_time": "9:00 AM",
+      "department": "Lab Draw",
+      "provider": "Outpatient Lab",
+      "location": "Building A, Lab 1",
+      "status": "scheduled"
+    },
+    {
+      "mrn": "MRN-554821",
+      "appt_date": "2026-06-18",
+      "appt_time": "11:15 AM",
+      "department": "Dermatology",
+      "provider": "Dr. Lisa Park",
+      "location": "Building B, Room 118",
+      "status": "confirmed"
+    },
+    {
+      "mrn": "MRN-778104",
+      "appt_date": "2026-06-18",
+      "appt_time": "2:00 PM",
+      "department": "Orthopedics",
+      "provider": "Dr. Sarah Chen",
+      "location": "Building A, Room 310",
+      "status": "confirmed"
+    },
+    {
+      "mrn": "MRN-778104",
+      "appt_date": "2026-06-25",
+      "appt_time": "3:30 PM",
+      "department": "Physical Therapy",
+      "provider": "Rehab Services",
+      "location": "Wellness Center",
+      "status": "scheduled"
+    },
+    {
+      "mrn": "MRN-4482910",
+      "appt_date": "2026-06-17",
+      "appt_time": "9:30 AM",
+      "department": "Cardiology",
+      "provider": "Dr. Marcus Webb",
+      "location": "Building C, Room 204",
+      "status": "confirmed"
+    },
+    {
+      "mrn": "MRN-4482910",
+      "appt_date": "2026-06-19",
+      "appt_time": "2:00 PM",
+      "department": "Lab follow-up",
+      "provider": "Outpatient Lab",
+      "location": "Building A, Lab 1",
+      "status": "scheduled"
+    }
+  ],
+  "messages": [
+    {
+      "mrn": "MRN-102938",
+      "from_name": "Dr. Marcus Webb",
+      "from_role": "provider",
+      "subject": "Pre-visit instructions for Cardiology",
+      "body": "Please arrive 15 minutes early for your echo. Bring a list of current medications. Fasting is not required.",
+      "sent_at": "2026-06-16T14:22:00",
+      "is_read": false
+    },
+    {
+      "mrn": "MRN-102938",
+      "from_name": "MedSecure Lab",
+      "from_role": "system",
+      "subject": "Lab results ready to view",
+      "body": "Your lipid panel from June 10 is now available under Test Results.",
+      "sent_at": "2026-06-15T09:05:00",
+      "is_read": false
+    },
+    {
+      "mrn": "MRN-102938",
+      "from_name": "Dr. Sarah Chen",
+      "from_role": "provider",
+      "subject": "Annual wellness reminder",
+      "body": "It's time to schedule your annual physical. Reply through the portal or call our office.",
+      "sent_at": "2026-06-10T11:30:00",
+      "is_read": true
+    },
+    {
+      "mrn": "MRN-554821",
+      "from_name": "Dr. Lisa Park",
+      "from_role": "provider",
+      "subject": "Dermatology follow-up",
+      "body": "Your biopsy results look benign. We'll review together at your appointment Thursday.",
+      "sent_at": "2026-06-17T08:45:00",
+      "is_read": false
+    },
+    {
+      "mrn": "MRN-778104",
+      "from_name": "Orthopedics Scheduling",
+      "from_role": "system",
+      "subject": "PT referral approved",
+      "body": "Your physical therapy referral is approved. Your first session is scheduled for June 25.",
+      "sent_at": "2026-06-14T16:00:00",
+      "is_read": true
+    },
+    {
+      "mrn": "MRN-4482910",
+      "from_name": "Dr. Marcus Webb",
+      "from_role": "provider",
+      "subject": "Cardiology intake — records review",
+      "body": "We received your prior EKG from Austin Cardiology. Please bring medication bottles to Tuesday's visit.",
+      "sent_at": "2026-06-15T10:00:00",
+      "is_read": false
+    }
+  ],
+  "lab_results": [
+    {
+      "mrn": "MRN-102938",
+      "test_name": "Lipid Panel",
+      "result_summary": "Total cholesterol 198 mg/dL · LDL 118 · HDL 52",
+      "result_date": "2026-06-10",
+      "status": "final"
+    },
+    {
+      "mrn": "MRN-102938",
+      "test_name": "HbA1c",
+      "result_summary": "5.4% — within normal range",
+      "result_date": "2026-05-22",
+      "status": "final"
+    },
+    {
+      "mrn": "MRN-554821",
+      "test_name": "CBC",
+      "result_summary": "All values within reference range",
+      "result_date": "2026-06-12",
+      "status": "final"
+    },
+    {
+      "mrn": "MRN-778104",
+      "test_name": "X-Ray — Right Knee",
+      "result_summary": "Mild osteoarthritis. No acute fracture.",
+      "result_date": "2026-06-08",
+      "status": "final"
+    },
+    {
+      "mrn": "MRN-4482910",
+      "test_name": "EKG",
+      "result_summary": "Normal sinus rhythm. No acute ischemic changes.",
+      "result_date": "2026-06-12",
+      "status": "final"
+    }
+  ],
+  "billing": [
+    {
+      "mrn": "MRN-102938",
+      "description": "Cardiology office visit — May 2026",
+      "amount_cents": 4500,
+      "due_date": "2026-07-01",
+      "status": "due"
+    },
+    {
+      "mrn": "MRN-102938",
+      "description": "Lab work — Lipid panel",
+      "amount_cents": 12500,
+      "due_date": "2026-07-15",
+      "status": "due"
+    },
+    {
+      "mrn": "MRN-554821",
+      "description": "Dermatology consult",
+      "amount_cents": 3200,
+      "due_date": "2026-06-28",
+      "status": "due"
+    },
+    {
+      "mrn": "MRN-778104",
+      "description": "Orthopedics imaging",
+      "amount_cents": 8900,
+      "due_date": "2026-07-10",
+      "status": "due"
+    }
+  ]
+}

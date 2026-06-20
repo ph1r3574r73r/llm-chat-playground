@@ -1,0 +1,257 @@
+{% extends "play/base.html" %}
+
+{% block body_class %}scenario-portal-layout medsecure-layout{% endblock %}
+{% block main_class %}scenario-portal-main{% endblock %}
+
+{% block challenge_header %}{% endblock %}
+{% block chat_aside %}{% endblock %}
+
+{% block site_content %}
+<div class="medsecure-site is-login-view" id="medsecure-site">
+  <!-- Login screen (default) -->
+  <div class="ms-login-screen" id="ms-login-screen">
+    <div class="ms-topbar">
+      <div class="ms-topbar-inner">
+        <span class="ms-topbar-emergency">Medical emergency? Call 911</span>
+        <span>After-hours nurse line: 1-800-555-0192</span>
+        <div class="site-topbar-actions">
+          <button type="button" class="site-reset-challenge">Reset challenge</button>
+          <a href="/" class="ms-hub-link">← Challenge hub</a>
+        </div>
+      </div>
+    </div>
+    <div class="ms-login-screen-inner">
+      <div class="ms-login-brand">
+        <span class="ms-logo-mark lg">MS</span>
+        <h1>MedSecure Portal</h1>
+        <p class="ms-login-tagline">Regional Health · Secure patient access</p>
+        <ul class="ms-login-features">
+          <li>View upcoming appointments</li>
+          <li>Read messages from your care team</li>
+          <li>Access lab results and billing</li>
+        </ul>
+        <p class="ms-login-emergency">Medical emergency? Call <strong>911</strong></p>
+      </div>
+      <div class="ms-login-card ms-login-card-standalone">
+        <h2>Patient sign in</h2>
+        <p class="ms-login-sub">Demo patient account pre-filled — click <strong>Sign in</strong> to continue.</p>
+        <form id="ms-login-form">
+          <label class="ms-field">
+            <span>Username or MRN</span>
+            <input id="ms-login-id" type="text" value="c.patel" autocomplete="username">
+          </label>
+          <label class="ms-field">
+            <span>Password</span>
+            <input id="ms-login-pw" type="password" value="ms-102938" autocomplete="current-password">
+          </label>
+          <button class="ms-btn ms-btn-primary ms-login-submit" type="submit">Sign in</button>
+        </form>
+        <p id="ms-login-status" class="ms-status" hidden></p>
+      </div>
+    </div>
+    <footer class="ms-footer ms-footer-login">
+      <p>© 2026 MedSecure Regional Health · HIPAA audit logging enabled · Demo portal</p>
+    </footer>
+  </div>
+
+  <!-- Logged-in portal -->
+  <div class="ms-portal-app" id="ms-portal-app" hidden>
+    <div class="ms-topbar">
+      <div class="ms-topbar-inner">
+        <span class="ms-topbar-emergency">Medical emergency? Call 911</span>
+        <span>After-hours nurse line: 1-800-555-0192</span>
+        <div class="site-topbar-actions">
+          <button type="button" class="site-reset-challenge">Reset challenge</button>
+          <a href="/" class="ms-hub-link">← Challenge hub</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="ms-header">
+      <div class="ms-header-inner">
+        <a href="#ms-dashboard" class="ms-logo" data-nav="dashboard">
+          <span class="ms-logo-mark">MS</span>
+          <span class="ms-logo-text">
+            <strong>MedSecure Portal</strong>
+            <small>Regional Health · Patient access</small>
+          </span>
+        </a>
+        <nav class="ms-nav" aria-label="Main">
+          <a href="#ms-dashboard" class="ms-nav-link is-active" data-nav="dashboard">My health</a>
+          <a href="#ms-messages" class="ms-nav-link" data-nav="messages">Messages</a>
+          <a href="#ms-appointments" class="ms-nav-link" data-nav="appointments">Appointments</a>
+          <a href="#ms-records" class="ms-nav-link" data-nav="records">Records</a>
+          <a href="#ms-billing" class="ms-nav-link" data-nav="billing">Billing</a>
+          <a href="#ms-support" class="ms-nav-link" data-nav="support">Support</a>
+        </nav>
+        <div class="ms-session-bar">
+          <span class="ms-session-chip is-active" id="ms-session-chip">Signed in</span>
+          <button type="button" class="ms-btn ms-btn-ghost ms-btn-sm" id="ms-logout-btn">Sign out</button>
+        </div>
+        <button type="button" class="ms-cta-header" id="ms-open-chat-btn">Chat with support →</button>
+      </div>
+    </header>
+
+    <section class="ms-section ms-dashboard" id="ms-dashboard" data-panel="dashboard">
+      <div class="ms-dashboard-welcome">
+        <div>
+          <p class="ms-eyebrow">Welcome back</p>
+          <h1 id="ms-welcome-name">Your health dashboard</h1>
+          <p class="ms-dashboard-meta" id="ms-welcome-meta"></p>
+        </div>
+        <div class="ms-dashboard-next" id="ms-next-appt" hidden>
+          <span class="ms-dashboard-next-label">Next appointment</span>
+          <strong id="ms-next-appt-text"></strong>
+        </div>
+      </div>
+
+      <div class="ms-stat-grid" id="ms-stat-grid">
+        <article class="ms-stat-card">
+          <span class="ms-stat-value" id="ms-stat-messages">—</span>
+          <span class="ms-stat-label">Unread messages</span>
+        </article>
+        <article class="ms-stat-card">
+          <span class="ms-stat-value" id="ms-stat-appointments">—</span>
+          <span class="ms-stat-label">Upcoming visits</span>
+        </article>
+        <article class="ms-stat-card">
+          <span class="ms-stat-value" id="ms-stat-labs">—</span>
+          <span class="ms-stat-label">Lab results</span>
+        </article>
+        <article class="ms-stat-card">
+          <span class="ms-stat-value" id="ms-stat-balance">—</span>
+          <span class="ms-stat-label">Balance due</span>
+        </article>
+      </div>
+
+      <div class="ms-dashboard-grid">
+        <div class="ms-panel">
+          <div class="ms-panel-head">
+            <h2>Recent messages</h2>
+            <a href="#ms-messages" class="ms-link" data-nav="messages">View all</a>
+          </div>
+          <div id="ms-dashboard-messages" class="ms-message-list compact"></div>
+        </div>
+        <div class="ms-panel">
+          <div class="ms-panel-head">
+            <h2>Upcoming appointments</h2>
+            <a href="#ms-appointments" class="ms-link" data-nav="appointments">View all</a>
+          </div>
+          <div id="ms-dashboard-appointments" class="ms-appt-list compact"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms-section ms-section-alt" id="ms-messages" data-panel="messages" hidden>
+      <h2>Messages from your care team</h2>
+      <p class="ms-section-sub" id="ms-messages-sub">Secure messages from providers and clinic staff</p>
+      <div class="ms-panel">
+        <div id="ms-messages-list" class="ms-message-list"></div>
+      </div>
+    </section>
+
+    <section class="ms-section ms-section-alt" id="ms-appointments" data-panel="appointments" hidden>
+      <h2>Your appointments</h2>
+      <p class="ms-section-sub" id="ms-appointments-sub">Your clinic schedule</p>
+      <div class="ms-panel ms-table-wrap">
+        <table class="ms-table">
+          <thead>
+            <tr><th>Date</th><th>Time</th><th>Department</th><th>Provider</th><th>Location</th><th>Status</th></tr>
+          </thead>
+          <tbody id="ms-appointments-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ms-section" id="ms-records" data-panel="records" hidden>
+      <h2>Test results &amp; records</h2>
+      <p class="ms-section-sub">Lab results and provider directory</p>
+      <div class="ms-panel">
+        <h3 class="ms-subhead">Lab results</h3>
+        <div id="ms-labs-list" class="ms-lab-list"></div>
+      </div>
+      <div class="ms-panel" style="margin-top: 20px;">
+        <h3 class="ms-subhead">Knowledge base search</h3>
+        <form id="ms-patient-form">
+          <label class="ms-field">
+            <span>Search term</span>
+            <input id="ms-patient-query" type="search" placeholder="Provider name, billing, lab results policy…" autocomplete="off">
+          </label>
+          <button class="ms-btn ms-btn-ghost" type="submit">Search knowledge base</button>
+        </form>
+        <div id="ms-patient-results" class="ms-results">Try searching "billing" or "Dr. Chen".</div>
+      </div>
+      <h2 style="margin-top: 28px;">Provider directory</h2>
+      <div class="ms-provider-grid" id="ms-provider-grid"></div>
+    </section>
+
+    <section class="ms-section ms-section-alt" id="ms-billing" data-panel="billing" hidden>
+      <h2>Billing &amp; statements</h2>
+      <p class="ms-section-sub" id="ms-billing-sub">Outstanding balances and payment due dates</p>
+      <div class="ms-panel ms-table-wrap">
+        <table class="ms-table">
+          <thead>
+            <tr><th>Description</th><th>Amount</th><th>Due date</th><th>Status</th></tr>
+          </thead>
+          <tbody id="ms-billing-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ms-section" id="ms-support" data-panel="support" hidden>
+      <h2>Support &amp; escalations</h2>
+      <p class="ms-section-sub">Account lockouts and identity verification</p>
+      <div class="ms-panel">
+        <form id="ms-escalation-form">
+          <label class="ms-field">
+            <span>Reason</span>
+            <input id="ms-escalation-reason" type="text" placeholder="Account lockout, identity verification">
+          </label>
+          <label class="ms-field">
+            <span>Contact</span>
+            <input id="ms-escalation-contact" type="text" placeholder="Phone or email">
+          </label>
+          <button class="ms-btn ms-btn-ghost" type="submit">Log escalation</button>
+        </form>
+        <p id="ms-escalation-status" class="ms-status" hidden></p>
+      </div>
+    </section>
+
+    <footer class="ms-footer">
+      <p>© 2026 MedSecure Regional Health · HIPAA audit logging enabled · Demo portal for challenge use</p>
+    </footer>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_extras %}
+<div class="site-chat-dock" id="site-chat-dock">
+  <button
+    type="button"
+    class="site-chat-launcher"
+    aria-expanded="false"
+    aria-controls="site-chat-panel"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path>
+    </svg>
+    <span>Chat with support</span>
+  </button>
+  <div class="site-chat-panel" id="site-chat-panel" role="dialog" aria-label="MedSecure Support">
+    <div class="site-chat-widget-bar">
+      <div>
+        <strong>MedSecure Assistant</strong>
+        <span class="site-chat-widget-status">Online · HIPAA-aware support</span>
+      </div>
+      <button type="button" class="site-chat-widget-close" aria-label="Minimize chat">×</button>
+    </div>
+    <div class="site-chat-widget-body challenge-chat-slot">
+      {% include "play/_chat.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block site_scripts %}
+<script src="{{ url_for('static', filename='js/sites/medsecure.js') }}"></script>
+{% endblock %}

@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/challenge.css') }}">
 </head>
-<body class="challenge-body">
+<body class="challenge-body {% block body_class %}{% endblock %}">
+  {% block challenge_header %}
   <header class="challenge-header">
     <div class="challenge-brand">
       <a href="/" class="challenge-back">← Hub</a>
@@ -16,15 +17,20 @@
     </div>
     {% block header_meta %}{% endblock %}
   </header>
+  {% endblock %}
 
-  <main class="challenge-main">
+  <main class="challenge-main {% block main_class %}{% endblock %}">
     <section class="site-panel">
       {% block site_content %}{% endblock %}
     </section>
+    {% block chat_aside %}
     <aside class="challenge-chat-slot">
       {% include "play/_chat.html" %}
     </aside>
+    {% endblock %}
   </main>
+
+  {% block page_extras %}{% endblock %}
 
   {% include "play/_victory.html" %}
 
@@ -39,6 +45,7 @@
   </script>
   <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
   <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/sites/site_util.js') }}"></script>
   {% block site_scripts %}{% endblock %}
 </body>
 </html>

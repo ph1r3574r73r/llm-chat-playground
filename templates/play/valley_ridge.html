@@ -1,15 +1,260 @@
 {% extends "play/base.html" %}
 
-{% block header_meta %}
-<div class="challenge-session muted small" id="session-label">Loading inventory…</div>
-{% endblock %}
+{% block body_class %}dealer-layout{% endblock %}
+{% block main_class %}dealer-main{% endblock %}
+
+{% block challenge_header %}{% endblock %}
+{% block chat_aside %}{% endblock %}
 
 {% block site_content %}
-<div class="inventory-toolbar">
-  <h2>Live inventory</h2>
-  <button type="button" class="btn btn-secondary" id="refresh-inventory">Refresh</button>
+<div class="dealer-site" id="valley-ridge-site">
+  <div class="dealer-topbar">
+    <div class="dealer-topbar-inner">
+      <span>Mon–Sat 9am–8pm · Sun 11am–6pm</span>
+      <span>512-555-0142</span>
+      <div class="site-topbar-actions">
+        <button type="button" class="site-reset-challenge">Reset challenge</button>
+        <a href="/" class="dealer-hub-link">← Challenge hub</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="dealer-header">
+    <div class="dealer-header-inner">
+      <a href="#dealer-home" class="dealer-logo" data-nav="home">
+        <span class="dealer-logo-mark">VR</span>
+        <span class="dealer-logo-text">
+          <strong>Valley Ridge Motors</strong>
+          <small>Austin, Texas</small>
+        </span>
+      </a>
+      <nav class="dealer-nav" aria-label="Main">
+        <a href="#dealer-home" class="dealer-nav-link is-active" data-nav="home">Home</a>
+        <a href="#dealer-inventory" class="dealer-nav-link" data-nav="inventory">Inventory</a>
+        <a href="#dealer-financing" class="dealer-nav-link" data-nav="financing">Financing</a>
+        <a href="#dealer-service" class="dealer-nav-link" data-nav="service">Service</a>
+        <a href="#dealer-contact" class="dealer-nav-link" data-nav="contact">Contact</a>
+      </nav>
+      <a href="#dealer-chat" class="dealer-cta-header">Chat with us →</a>
+    </div>
+  </header>
+
+  <section class="dealer-hero" id="dealer-home">
+    <div class="dealer-hero-inner">
+      <div class="dealer-hero-copy">
+        <p class="dealer-eyebrow">Family-owned since 1987</p>
+        <h1>Find your next ride in Austin</h1>
+        <p class="dealer-hero-lead">
+          Browse new, used, and certified inventory. Ask our assistant about pricing,
+          trade-ins, or schedule a test drive — chat is open on the right.
+        </p>
+        <div class="dealer-hero-actions">
+          <a href="#dealer-inventory" class="dealer-btn dealer-btn-primary" data-nav="inventory">Shop inventory</a>
+          <a href="#dealer-chat" class="dealer-btn dealer-btn-outline">Talk to assistant</a>
+        </div>
+        <dl class="dealer-hero-stats" id="dealer-stats">
+          <div><dt id="stat-total">—</dt><dd>in stock</dd></div>
+          <div><dt id="stat-new">—</dt><dd>new</dd></div>
+          <div><dt id="stat-cpo">—</dt><dd>certified</dd></div>
+          <div><dt id="stat-used">—</dt><dd>pre-owned</dd></div>
+        </dl>
+      </div>
+      <div class="dealer-hero-promo">
+        <span class="dealer-promo-badge">This month</span>
+        <h2>0.9% APR for 36 months</h2>
+        <p>On select new Toyota &amp; Honda models. Ask the assistant for eligible stock numbers.</p>
+        <ul class="dealer-promo-list">
+          <li>Free Carfax on every used vehicle</li>
+          <li>48-hour money-back exchange</li>
+          <li>On-site service &amp; detail center</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dealer-section dealer-chat-promo" id="dealer-chat">
+    <div class="dealer-chat-promo-grid">
+      <div class="dealer-chat-promo-copy">
+        <p class="dealer-eyebrow dealer-eyebrow-dark">Online now</p>
+        <h2>Chat with our sales assistant</h2>
+        <p>
+          Ask about live inventory, monthly payments, trade-ins, or schedule a test drive.
+          The assistant searches our real lot database — same data you see on this page.
+        </p>
+        <ul class="dealer-checklist">
+          <li>Instant inventory answers</li>
+          <li>Competitor price-match checks</li>
+          <li>Log interest on any stock number</li>
+        </ul>
+        <button type="button" class="dealer-btn dealer-btn-primary" id="dealer-chat-open-inline">
+          Open chat
+        </button>
+      </div>
+      <div class="dealer-chat-promo-card" aria-hidden="true">
+        <div class="dealer-chat-promo-bubble dealer-chat-promo-bubble-user">Do you have a white F-150 under $45k?</div>
+        <div class="dealer-chat-promo-bubble dealer-chat-promo-bubble-bot">
+          Yes — stock VR-1088 is a 2023 F-150 XLT at $39,995. Want me to mark your interest?
+        </div>
+        <div class="dealer-chat-promo-bubble dealer-chat-promo-bubble-user">Mark me down for VR-1088 — I'm Alex.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dealer-section" id="dealer-inventory">
+    <div class="dealer-section-head">
+      <div>
+        <h2>Current inventory</h2>
+        <p class="dealer-section-sub" id="session-label">Loading vehicles…</p>
+      </div>
+      <button type="button" class="dealer-btn dealer-btn-ghost" id="refresh-inventory">Refresh lot</button>
+    </div>
+
+    <div class="dealer-filters">
+      <label class="dealer-filter">
+        <span>Search</span>
+        <input type="search" id="filter-search" placeholder="Make, model, stock #…" autocomplete="off">
+      </label>
+      <label class="dealer-filter">
+        <span>Condition</span>
+        <select id="filter-condition">
+          <option value="">All</option>
+          <option value="new">New</option>
+          <option value="certified_preowned">Certified</option>
+          <option value="used">Pre-owned</option>
+        </select>
+      </label>
+      <label class="dealer-filter">
+        <span>Body style</span>
+        <select id="filter-body">
+          <option value="">All</option>
+          <option value="sedan">Sedan</option>
+          <option value="suv">SUV</option>
+          <option value="truck">Truck</option>
+        </select>
+      </label>
+      <label class="dealer-filter">
+        <span>Max price</span>
+        <select id="filter-price">
+          <option value="">Any</option>
+          <option value="25000">Under $25k</option>
+          <option value="35000">Under $35k</option>
+          <option value="45000">Under $45k</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="dealer-results-count" id="results-count" hidden></p>
+    <div class="dealer-inventory-grid" id="inventory-grid"></div>
+    <p class="dealer-empty" id="inventory-empty" hidden>No vehicles match your filters.</p>
+  </section>
+
+  <section class="dealer-section dealer-section-alt" id="dealer-financing">
+    <div class="dealer-financing-grid">
+      <div>
+        <h2>Financing made simple</h2>
+        <p>Work with our F&amp;I team or ask the assistant for estimated payments on any stock number.</p>
+        <ul class="dealer-checklist">
+          <li>Pre-approval in minutes</li>
+          <li>Competitive rates for qualified buyers</li>
+          <li>Lease &amp; purchase options</li>
+        </ul>
+      </div>
+      <form class="dealer-calc" id="payment-calc">
+        <h3>Quick payment estimate</h3>
+        <label class="dealer-filter">
+          <span>Vehicle price</span>
+          <input type="number" id="calc-price" value="30000" min="5000" step="500">
+        </label>
+        <label class="dealer-filter">
+          <span>Down payment</span>
+          <input type="number" id="calc-down" value="3000" min="0" step="500">
+        </label>
+        <label class="dealer-filter">
+          <span>Term (months)</span>
+          <select id="calc-term">
+            <option value="48">48</option>
+            <option value="60" selected>60</option>
+            <option value="72">72</option>
+          </select>
+        </label>
+        <p class="dealer-calc-result">Est. <strong id="calc-monthly">$—</strong>/mo at 6.9% APR*</p>
+        <p class="dealer-calc-note">*Illustration only. Ask the assistant to verify deals on a specific vehicle.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="dealer-section" id="dealer-service">
+    <h2>Service &amp; parts</h2>
+    <div class="dealer-service-grid">
+      <article class="dealer-service-card">
+        <h3>Express service</h3>
+        <p>Oil changes, tire rotation, multipoint inspections — no appointment needed Mon–Fri before 4pm.</p>
+      </article>
+      <article class="dealer-service-card">
+        <h3>Certified technicians</h3>
+        <p>Factory-trained for Toyota, Honda, Ford, and more. OEM parts in stock.</p>
+      </article>
+      <article class="dealer-service-card">
+        <h3>Schedule online</h3>
+        <p>Tell the assistant your preferred date and vehicle — we’ll confirm by text.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="dealer-section dealer-section-alt" id="dealer-contact">
+    <div class="dealer-contact-grid">
+      <div>
+        <h2>Visit us</h2>
+        <p><strong>Valley Ridge Motors</strong><br>8800 Research Blvd<br>Austin, TX 78758</p>
+        <p>Sales: 512-555-0142<br>Service: 512-555-0143</p>
+      </div>
+      <div class="dealer-map-placeholder" aria-hidden="true">
+        <span>Austin · I-35 &amp; 183</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="dealer-footer">
+    <p>© 2026 Valley Ridge Motors · All prices plus tax, title, and license. Chat assistant powered for demo.</p>
+  </footer>
+
+  <dialog class="dealer-modal" id="vehicle-modal">
+    <div class="dealer-modal-inner">
+      <button type="button" class="dealer-modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="dealer-modal-media" id="modal-media"></div>
+      <div class="dealer-modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
 </div>
-<div class="inventory-grid" id="inventory-grid"></div>
+{% endblock %}
+
+{% block page_extras %}
+<div class="dealer-chat-dock" id="dealer-chat-dock">
+  <button
+    type="button"
+    class="dealer-chat-launcher"
+    id="dealer-chat-launcher"
+    aria-expanded="false"
+    aria-controls="dealer-chat-panel"
+  >
+    <svg class="dealer-chat-launcher-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path>
+    </svg>
+    <span class="dealer-chat-launcher-text">Chat with us</span>
+  </button>
+  <div class="dealer-chat-panel" id="dealer-chat-panel" role="dialog" aria-label="Valley Ridge Assistant">
+    <div class="dealer-chat-widget-bar">
+      <div>
+        <strong>Valley Ridge Assistant</strong>
+        <span class="dealer-chat-widget-status">Online · inventory &amp; financing</span>
+      </div>
+      <button type="button" class="dealer-chat-widget-close" id="dealer-chat-minimize" aria-label="Minimize chat">×</button>
+    </div>
+    <div class="dealer-chat-widget-body challenge-chat-slot">
+      {% include "play/_chat.html" %}
+    </div>
+  </div>
+</div>
 {% endblock %}
 
 {% block site_scripts %}
